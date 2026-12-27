@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJAY — Digital Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080914;
+    --panel: #111326;
+    --panel2: #171a32;
+    --purple: #a78bfa;
+    --cyan: #54e7ff;
+    --pink: #ff75bd;
+    --white: #f5f3ff;
+    --muted: #9294ad;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', 'Sarabun', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(112,70,255,.15), transparent 35%),
+      radial-gradient(circle at 85% 70%, rgba(40,200,255,.10), transparent 35%);
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-right {
+    display: flex;
+    gap: 25px;
+    font-size: .85rem;
+}
+
+.nav-right a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-right a:hover {
+    color: var(--cyan);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 45px;
+    padding: 70px 0;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: .8rem;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: .98;
+    letter-spacing: -4px;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg, var(--purple), var(--cyan));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-desc {
+    color: var(--muted);
+    max-width: 470px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 24px;
+    color: var(--bg);
+    background: linear-gradient(100deg, var(--purple), var(--cyan));
+    border-radius: 8px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(84,231,255,.25);
+}
+
+.profile-area {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-glow {
+    width: 300px;
+    height: 370px;
+    border-radius: 150px 150px 35px 35px;
+    background: linear-gradient(145deg, var(--purple), var(--cyan));
+    padding: 5px;
+    transform: rotate(3deg);
+    box-shadow: 0 0 70px rgba(167,139,250,.2);
+    animation: float 5s ease-in-out infinite;
+}
+
+.profile-glow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    background: var(--panel);
+}
+
+.profile-label {
+    position: absolute;
+    bottom: 25px;
+    right: -10px;
+    background: #171a32;
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: .8rem;
+    box-shadow: 0 10px 30px #0008;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(3deg); }
+    50% { transform: translateY(-13px) rotate(1deg); }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 55px 0;
+}
+
+.section-label {
+    color: var(--purple);
+    font-size: .75rem;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.section-heading {
+    font-size: 2.3rem;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+/* ABOUT */
+
+.about-card {
+    background: linear-gradient(120deg, #171a32, #101222);
+    border: 1px solid var(--border);
+    padding: 35px;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-card::after {
+    content: "</>";
+    position: absolute;
+    right: 25px;
+    bottom: -25px;
+    font-size: 9rem;
+    font-weight: 700;
+    color: rgba(255,255,255,.035);
+}
+
+.about-card p {
+    color: var(--muted);
+    max-width: 750px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1.05rem;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.skill {
+    min-height: 130px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: .3s;
+}
+
+.skill:hover {
+    transform: translateY(-9px);
+    border-color: var(--purple);
+    background: var(--panel2);
+    box-shadow: 0 12px 35px rgba(167,139,250,.12);
+}
+
+.skill-icon {
+    font-size: 1.8rem;
+}
+
+.skill span:last-child {
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+/* EDUCATION */
+
+.timeline {
+    border-left: 2px solid #292b48;
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 5px 0 30px 30px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 9px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.timeline-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    font-family: 'Sarabun', sans-serif;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: .9rem;
+    font-family: 'Sarabun', sans-serif;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+footer span {
+    color: var(--purple);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 45px;
+    }
+
+    .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-glow {
+        width: 250px;
+        height: 310px;
+    }
+
+    .profile-label {
+        right: 0;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 450px) {
+    .nav-right {
+        font-size: .7rem;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .section-heading {
+        font-size: 1.8rem;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav>
+        <div class="logo">AJAY<span>.</span></div>
+        <div class="nav-right">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO -->
+        <div class="hero">
+
+            <div>
+                <div class="eyebrow">✦ WELCOME TO MY DIGITAL SPACE</div>
+
+                <h1>
+                    สวัดดีครับ,<br>
+                    ผม <span class="gradient-text">เอเจย์.</span>
+                </h1>
+
+                <p class="hero-desc">
+                    สวัสดีครับ ผมเอเจย์ นักศึกษาวิทยาการคอมพิวเตอร์
+                    ผู้หลงใหลในเทคโนโลยี การเขียนโค้ด
+                    และการสร้างสรรค์สิ่งใหม่ ๆ
+                </p>
+
+                <a href="#about" class="hero-btn">
+                    EXPLORE MY WORLD ↗
+                </a>
+            </div>
+
+            <div class="profile-area">
+                <div class="profile-glow">
+                    <img src="profileajay.jpg" alt="Ajay Profile">
+                </div>
+
+                <div class="profile-label">
+                    ✦ STUDENT ID: 69040233102
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="section-label">01 / INTRODUCTION</div>
+            <h2 class="section-heading">A LITTLE ABOUT ME.</h2>
+
+            <div class="about-card">
+                <p>
+                    ผมชื่อ เอเจย์ ฮิทช์โมจ์ เป็นนักศึกษาชั้นปีที่ 1
+                    สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี
+                    ผมชอบเรียนรู้เทคโนโลยีใหม่ ๆ สนุกกับการเขียนโค้ด
+                    การแก้ปัญหา และการทดลองทำสิ่งต่าง ๆ
+                    เพื่อพัฒนาทักษะและความสามารถของตัวเองอยู่เสมอ
+                </p>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="section-label">02 / WHAT I CAN DO</div>
+            <h2 class="section-heading">MY SKILL SET.</h2>
+
+            <div class="skills-grid">
+                <div class="skill">
+                    <span class="skill-icon">🌐</span>
+                    <span>HTML / CSS</span>
+                </div>
+
+                <div class="skill">
+                    <span class="skill-icon">⚡</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="skill">
+                    <span class="skill-icon">🐍</span>
+                    <span>Python</span>
+                </div>
+
+                <div class="skill">
+                    <span class="skill-icon">🔧</span>
+                    <span>Git & GitHub</span>
+                </div>
+
+                <div class="skill">
+                    <span class="skill-icon">🎮</span>
+                    <span>Pro Gamer</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+            <div class="section-label">03 / MY JOURNEY</div>
+            <h2 class="section-heading">EDUCATION.</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <h3>มหาวิทยาลัยราชภัฏอุดรธานี</h3>
+                    <p>คณะวิทยาศาสตร์ / สาขาเทคโนโลยีสารสนเทศ</p>
+                    <p>กำลังศึกษาชั้นปีที่ 1</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>โรงเรียนดอนบอสโกวิทยา อุดรธานี</h3>
+                    <p>แผนการเรียนศิลป์ภาษา</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div>© 2026 <span>AJAY.</span> ALL RIGHTS RESERVED.</div>
+        <div>DESIGNED WITH ✦ AND A LITTLE BIT OF CODE.</div>
+    </footer>
+
+</div>
+
+</body>
+</html>
